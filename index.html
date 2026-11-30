@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pré-Audit Facturation Électronique 2026 - LRA Conseil</title>
+    <title>Pré-audit facturation électronique - LRA Conseil</title>
     <style>
         /* === RESET & BASE === */
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; color: #2c3e50; background: #f8f9fa; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; line-height: 1.6; color: #1a2948; background: #f8f9fa; }
         
         /* === CONTAINER === */
         .questionnaire-container { max-width: 800px; margin: 0 auto; padding: 20px; background: #ffffff; min-height: 100vh; }
@@ -15,10 +15,12 @@
         /* === LOGO === */
         .questionnaire-logo { text-align: center; margin-bottom: 30px; padding-top: 20px; }
         .questionnaire-logo img { max-width: 200px; height: auto; }
+        .rgpd-note { font-size: 13px; color: #6c757d; line-height: 1.5; margin-top: 18px; }
+        .rgpd-note a { color: #0045e0; }
         
         /* === PROGRESS BAR === */
         .progress-bar-container { background: #e9ecef; height: 8px; border-radius: 10px; margin-bottom: 40px; overflow: hidden; }
-        .progress-bar { background: linear-gradient(90deg, #0066cc 0%, #0099ff 100%); height: 100%; width: 0%; transition: width 0.4s ease; border-radius: 10px; }
+        .progress-bar { background: linear-gradient(90deg, #0045e0 0%, #2f6bff 100%); height: 100%; width: 0%; transition: width 0.4s ease; border-radius: 10px; }
         .progress-text { text-align: center; margin-top: 10px; color: #6c757d; font-size: 14px; }
         
         /* === SCREENS === */
@@ -28,10 +30,10 @@
         
         /* === TYPOGRAPHY === */
         .welcome-screen { text-align: center; padding: 40px 20px; }
-        .welcome-screen h1 { font-size: 2.2em; color: #0066cc; margin-bottom: 20px; font-weight: 700; line-height: 1.3; }
+        .welcome-screen h1 { font-size: 2.2em; color: #0045e0; margin-bottom: 20px; font-weight: 700; line-height: 1.3; }
         .welcome-screen .subtitle { font-size: 1.1em; color: #495057; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .section-title { font-size: 14px; text-transform: uppercase; color: #0066cc; font-weight: 600; letter-spacing: 1px; margin-bottom: 15px; }
-        .question-title { font-size: 1.8em; color: #2c3e50; font-weight: 600; margin-bottom: 10px; }
+        .section-title { font-size: 14px; text-transform: uppercase; color: #0045e0; font-weight: 600; letter-spacing: 1px; margin-bottom: 15px; }
+        .question-title { font-size: 1.8em; color: #1a2948; font-weight: 600; margin-bottom: 10px; }
         .question-description { color: #6c757d; font-size: 0.95em; }
         .question-header { margin-bottom: 30px; }
         .question-screen { padding: 20px; }
@@ -39,28 +41,28 @@
         /* === FEATURES === */
         .features { display: flex; justify-content: center; gap: 30px; margin: 40px 0; flex-wrap: wrap; }
         .feature-item { display: flex; align-items: center; gap: 10px; color: #495057; }
-        .feature-item svg { width: 24px; height: 24px; color: #0066cc; }
+        .feature-item svg { width: 24px; height: 24px; color: #0045e0; }
 
         /* === FORMS === */
         .form-group { margin-bottom: 20px; }
         
         /* Radio & Checkbox Base */
         .radio-option, .checkbox-option { position: relative; padding: 18px 20px 18px 55px; border: 2px solid #e9ecef; border-radius: 8px; cursor: pointer; transition: all 0.3s ease; background: #ffffff; display: block; margin-bottom: 12px; }
-        .radio-option:hover, .checkbox-option:hover { border-color: #0066cc; background: #f8f9ff; }
+        .radio-option:hover, .checkbox-option:hover { border-color: #0045e0; background: #f3f6fc; }
         
         /* Inputs hidden */
         .radio-option input, .checkbox-option input { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; z-index: 2; opacity: 0; cursor: pointer; }
         
         /* Labels & Selected State */
         .radio-option label, .checkbox-option label { cursor: pointer; display: block; }
-        .radio-option input:checked + label, .checkbox-option input:checked + label { color: #0066cc; font-weight: 600; }
+        .radio-option input:checked + label, .checkbox-option input:checked + label { color: #0045e0; font-weight: 600; }
         
         /* Custom UI Elements */
         .radio-custom, .checkbox-custom { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; border: 2px solid #ced4da; transition: all 0.3s ease; pointer-events: none; }
         .radio-custom { border-radius: 50%; }
         .checkbox-custom { border-radius: 4px; }
         
-        .radio-option input:checked ~ .radio-custom, .checkbox-option input:checked ~ .checkbox-custom { border-color: #0066cc; background: #0066cc; }
+        .radio-option input:checked ~ .radio-custom, .checkbox-option input:checked ~ .checkbox-custom { border-color: #0045e0; background: #0045e0; }
         
         .radio-custom::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 8px; height: 8px; background: white; border-radius: 50%; opacity: 0; transition: opacity 0.3s ease; }
         .checkbox-custom::after { content: '✓'; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; font-size: 14px; opacity: 0; transition: opacity 0.3s ease; }
@@ -69,7 +71,7 @@
 
         /* Inputs Text & Select */
         input[type="text"], input[type="email"], input[type="tel"], input[type="number"], textarea, select { width: 100%; padding: 15px; border: 2px solid #e9ecef; border-radius: 8px; font-size: 16px; transition: all 0.3s ease; background: white; }
-        input:focus, textarea:focus, select:focus { border-color: #0066cc; outline: none; }
+        input:focus, textarea:focus, select:focus { border-color: #0045e0; outline: none; }
         textarea { min-height: 120px; resize: vertical; }
         .select-wrapper { position: relative; }
         
@@ -82,9 +84,9 @@
 
         /* Sliders */
         .slider-container { padding: 20px 0; }
-        .slider-value { text-align: center; font-size: 1.5em; color: #0066cc; font-weight: 600; margin-bottom: 20px; }
+        .slider-value { text-align: center; font-size: 1.5em; color: #0045e0; font-weight: 600; margin-bottom: 20px; }
         input[type="range"] { width: 100%; height: 8px; border-radius: 10px; background: #e9ecef; outline: none; -webkit-appearance: none; }
-        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #0066cc; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3); }
+        input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 50%; background: #0045e0; cursor: pointer; box-shadow: 0 2px 8px rgba(0, 69, 224, 0.3); }
         .slider-labels { display: flex; justify-content: space-between; margin-top: 10px; font-size: 0.85em; color: #6c757d; }
 
         /* Drag & Drop */
@@ -92,17 +94,17 @@
         .drag-item { padding: 18px 20px; background: white; border: 2px solid #e9ecef; border-radius: 8px; cursor: grab; display: flex; align-items: center; gap: 15px; }
         .drag-item:active { cursor: grabbing; }
         .drag-item.dragging { opacity: 0.5; }
-        .drag-number { font-weight: 700; color: #0066cc; font-size: 1.2em; min-width: 30px; }
+        .drag-number { font-weight: 700; color: #0045e0; font-size: 1.2em; min-width: 30px; }
         .drag-handle { color: #6c757d; font-size: 1.2em; }
         .drag-instructions { text-align: center; color: #6c757d; margin-bottom: 20px; font-style: italic; }
 
         /* Buttons */
         .button-group { display: flex; gap: 15px; margin-top: 40px; padding-top: 30px; border-top: 1px solid #e9ecef; }
         .btn { padding: 15px 30px; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease; text-align: center; }
-        .btn-primary { background: #0066cc; color: white; flex: 1; }
-        .btn-primary:hover { background: #0052a3; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3); }
+        .btn-primary { background: #0045e0; color: white; flex: 1; }
+        .btn-primary:hover { background: #1a2948; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 69, 224, 0.3); }
         .btn-outline { background: transparent; border: 2px solid #e9ecef; color: #6c757d; }
-        .btn-outline:hover { border-color: #0066cc; color: #0066cc; }
+        .btn-outline:hover { border-color: #0045e0; color: #0045e0; }
 
         /* Confirmation & Error */
         .confirmation-screen { text-align: center; padding: 60px 20px; }
@@ -122,7 +124,7 @@
         .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.7); display: none; align-items: center; justify-content: center; z-index: 9999; }
         .loading-overlay.show { display: flex; }
         .loading-content { background: white; padding: 40px; border-radius: 12px; text-align: center; }
-        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #0066cc; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
+        .spinner { border: 4px solid #f3f3f3; border-top: 4px solid #0045e0; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto 20px; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
 
         /* Mobile */
@@ -136,7 +138,7 @@
 <body>
     <div class="questionnaire-container">
         <div class="questionnaire-logo">
-            <img src="https://annuaire.lafrenchtech-lareunion.com/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6IjgzMzc2YzAwLWI1YzgtNDA1Zi04MDRiLTQ5Mzk3NTBlM2Q0MSIsInB1ciI6ImJsb2JfaWQifX0=--edff6678797a5a54421179b87c04f820765d0e63/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplIjoiMTAwMFx1MDAzZSIsInF1YWxpdHkiOjcwfSwicHVyIjoidmFyaWF0aW9uIn19--ed6aaaa9d4332c6b8d55d8fb584e771a788269f2/Logo-JPG-haute-qualite.jpg" alt="LRA Conseil">
+            <img src="https://lra-conseil.com/wp-content/uploads/2026/11/logo-lra-conseil-horizontal.png" alt="LRA Conseil">
         </div>
 
         <div class="progress-bar-container" id="progressBar" style="display: none;">
@@ -146,8 +148,8 @@
 
         <div class="screen active" id="screen-0">
             <div class="welcome-screen">
-                <h1>Votre Pré-Audit Gratuit<br>Facturation Électronique 2026</h1>
-                <p class="subtitle">Obtenez un pré-audit gratuit de votre situation face à la réforme 2026 et identifiez les points de vigilance techniques spécifiques à votre entreprise avant de choisir un logiciel.</p>
+                <h1>Votre pré-audit gratuit<br>Facturation électronique</h1>
+                <p class="subtitle">Réception obligatoire depuis septembre 2026, émission en septembre 2027 pour les PME : obtenez un pré-audit gratuit de votre situation et identifiez vos points de vigilance avant de choisir votre plateforme.</p>
                 <div class="features">
                     <div class="feature-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg><span>5 minutes chrono</span></div>
                     <div class="feature-item"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg><span>Diagnostic expert</span></div>
@@ -511,10 +513,10 @@
             <div class="question-screen">
                 <div class="question-header"><div class="section-title">Section 5 : Critères techniques</div><h2 class="question-title">Dans quel délai souhaitez-vous être opérationnel ?</h2></div>
                 <div class="radio-group">
-                    <div class="radio-option"><input type="radio" name="q5_4" value="Urgent - Avant fin 2025" id="q5_4_1"><label for="q5_4_1">Urgent - Avant fin décembre 2025</label><span class="radio-custom"></span></div>
-                    <div class="radio-option"><input type="radio" name="q5_4" value="D'ici mars 2026" id="q5_4_2"><label for="q5_4_2">D'ici mars 2026 (3 mois)</label><span class="radio-custom"></span></div>
-                    <div class="radio-option"><input type="radio" name="q5_4" value="Avant sept 2026" id="q5_4_3"><label for="q5_4_3">Avant septembre 2026 (échéance légale)</label><span class="radio-custom"></span></div>
-                    <div class="radio-option"><input type="radio" name="q5_4" value="Après sept 2026" id="q5_4_4"><label for="q5_4_4">Après septembre 2026</label><span class="radio-custom"></span></div>
+                    <div class="radio-option"><input type="radio" name="q5_4" value="Le plus vite possible" id="q5_4_1"><label for="q5_4_1">Le plus vite possible</label><span class="radio-custom"></span></div>
+                    <div class="radio-option"><input type="radio" name="q5_4" value="D'ici 3 mois" id="q5_4_2"><label for="q5_4_2">D'ici 3 mois</label><span class="radio-custom"></span></div>
+                    <div class="radio-option"><input type="radio" name="q5_4" value="D'ici 6 mois" id="q5_4_3"><label for="q5_4_3">D'ici 6 mois</label><span class="radio-custom"></span></div>
+                    <div class="radio-option"><input type="radio" name="q5_4" value="Avant sept 2027" id="q5_4_4"><label for="q5_4_4">Avant septembre 2027 (échéance d'émission pour les PME)</label><span class="radio-custom"></span></div>
                     <div class="radio-option"><input type="radio" name="q5_4" value="Veille uniquement" id="q5_4_5"><label for="q5_4_5">Simple veille / information pour le moment</label><span class="radio-custom"></span></div>
                 </div>
                 <div class="error-message" id="error-24"></div>
@@ -538,6 +540,7 @@
                 <div class="form-group" style="margin-top: 20px;">
                     <label class="checkbox-option"><input type="checkbox" name="accepte_contact" value="oui" id="accepte_contact"><label for="accepte_contact">J'accepte d'être contacté pour un accompagnement personnalisé</label><span class="checkbox-custom"></span></label>
                 </div>
+                <p class="rgpd-note">Vos données (identité, coordonnées et réponses) sont utilisées par LRA Conseil uniquement pour préparer votre pré-audit et, si vous l'acceptez, pour vous recontacter. Elles sont transmises par email via le service FormSubmit et conservées au maximum 3 ans après notre dernier échange. Vous pouvez y accéder, les rectifier ou demander leur suppression en écrivant à <a href="mailto:lucie@lra-conseil.com">lucie@lra-conseil.com</a>.</p>
                 <div class="error-message" id="error-25"></div>
                 <div class="button-group"><button class="btn btn-outline" onclick="goToScreen(24)">Retour</button><button class="btn btn-primary" onclick="validateAndNext(25, 26)">Suivant</button></div>
             </div>
@@ -546,7 +549,7 @@
         <div class="screen" id="screen-26">
             <div class="question-screen">
                 <div class="question-header"><div class="section-title">Section 6 : Vos coordonnées</div><h2 class="question-title">Commentaires ou besoins spécifiques ?</h2><p class="question-description">Optionnel</p></div>
-                <div class="form-group"><textarea name="commentaires" id="commentaires" rows="6" placeholder="Y a-t-il des besoins spécifiques que nous devrions connaître pour l'audit ?"></textarea></div>
+                <div class="form-group"><textarea name="commentaires" id="commentaires" rows="6" placeholder="Y a-t-il des besoins spécifiques à connaître pour le pré-audit ?"></textarea></div>
                 <div class="button-group"><button class="btn btn-outline" onclick="goToScreen(25)">Retour</button><button class="btn btn-primary" onclick="submitForm()">Envoyer ma demande</button></div>
             </div>
         </div>
@@ -562,11 +565,11 @@
                     <ul>
                         <li>Votre score de préparation à la réforme</li>
                         <li>Vos points de vigilance techniques</li>
-                        <li>Une invitation à découvrir 3 outils adaptés</li>
+                        <li>Une sélection de 3 plateformes adaptées à votre entreprise</li>
                     </ul>
                 </div>
 
-                <p style="color: #6c757d; margin-bottom: 30px; font-size: 0.9em;"><em>Analyse réalisée par les experts LRA Conseil.</em></p>
+                <p style="color: #6c757d; margin-bottom: 30px; font-size: 0.9em;"><em>Analyse réalisée par Lucie Rasoanaivo, LRA Conseil.</em></p>
 
                 <div class="contact-box">
                     <h3>📞 Besoin d'échanger rapidement ?</h3>
